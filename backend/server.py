@@ -66,6 +66,17 @@ async def get_status_checks():
     
     return status_checks
 
+# Import and include feature routes
+from routes.chat_routes import router as chat_router
+from routes.intelligence_routes import router as intelligence_router
+from routes.graph_routes import router as graph_router
+from routes.report_routes import router as report_router
+
+api_router.include_router(chat_router)
+api_router.include_router(intelligence_router)
+api_router.include_router(graph_router)
+api_router.include_router(report_router)
+
 # Include the router in the main app
 app.include_router(api_router)
 
