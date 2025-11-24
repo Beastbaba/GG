@@ -260,9 +260,41 @@ const Investigator = () => {
                 }}
               >
                 <p className="body-medium whitespace-pre-wrap">{message.content}</p>
+                {message.metadata && message.metadata.risk_score && (
+                  <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                    <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                      Risk Score: <span style={{ color: message.metadata.risk_score > 7 ? '#ff4444' : (message.metadata.risk_score > 4 ? '#ffaa00' : 'var(--brand-primary)') }}>
+                        {message.metadata.risk_score}/10
+                      </span>
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           ))}
+          {loading && (
+            <div className="flex gap-4">
+              <div
+                className="w-10 h-10 flex items-center justify-center flex-shrink-0"
+                style={{
+                  background: 'var(--brand-primary)',
+                  color: '#000'
+                }}
+              >
+                AI
+              </div>
+              <div
+                className="max-w-[70%] p-4"
+                style={{
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '0px'
+                }}
+              >
+                <p className="body-medium">Analyzing...</p>
+              </div>
+            </div>
+          )}
           <div ref={messagesEndRef} />
         </div>
 
