@@ -259,7 +259,14 @@ const Investigator = () => {
                   borderRadius: '0px'
                 }}
               >
-                <p className="body-medium whitespace-pre-wrap">{message.content}</p>
+                <div 
+                  className="body-medium whitespace-pre-wrap"
+                  dangerouslySetInnerHTML={{
+                    __html: message.content
+                      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                      .replace(/\n/g, '<br/>')
+                  }}
+                />
                 {message.metadata && message.metadata.risk_score && (
                   <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                     <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
