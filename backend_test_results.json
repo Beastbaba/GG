@@ -1,0 +1,119 @@
+[
+  {
+    "test": "Basic API Connectivity",
+    "success": true,
+    "details": "Status: 200, Response: RakshakAI API - Ready for Investigation",
+    "timestamp": "2025-11-24T15:05:42.736074",
+    "response_data": {
+      "message": "RakshakAI API - Ready for Investigation",
+      "status": "active"
+    }
+  },
+  {
+    "test": "Session Creation",
+    "success": true,
+    "details": "Created session: f42d0ec9-4f61-4fe0-8377-22a36f884e7c",
+    "timestamp": "2025-11-24T15:05:42.753007",
+    "response_data": {
+      "session_id": "f42d0ec9-4f61-4fe0-8377-22a36f884e7c"
+    }
+  },
+  {
+    "test": "Chat Investigation - general",
+    "success": true,
+    "details": "Investigation type: general, Risk Score: 5.0, Response length: 2116 chars",
+    "timestamp": "2025-11-24T15:05:43.246559",
+    "response_data": null
+  },
+  {
+    "test": "Chat Investigation - ip_scan",
+    "success": true,
+    "details": "Investigation type: ip_scan, Risk Score: 8.0, Response length: 2187 chars",
+    "timestamp": "2025-11-24T15:05:43.664681",
+    "response_data": null
+  },
+  {
+    "test": "Chat Investigation - url_scan",
+    "success": true,
+    "details": "Investigation type: url_scan, Risk Score: 8.0, Response length: 2643 chars",
+    "timestamp": "2025-11-24T15:05:44.358615",
+    "response_data": null
+  },
+  {
+    "test": "Chat Investigation - message_analysis",
+    "success": true,
+    "details": "Investigation type: message_analysis, Risk Score: 8.0, Response length: 2763 chars",
+    "timestamp": "2025-11-24T15:05:45.049535",
+    "response_data": null
+  },
+  {
+    "test": "Cerebras AI Response Quality",
+    "success": true,
+    "details": "Quality score: 5/6, Response length: 2832 chars",
+    "timestamp": "2025-11-24T15:05:45.866166",
+    "response_data": null
+  },
+  {
+    "test": "Chat History Retrieval",
+    "success": true,
+    "details": "Messages count: 10",
+    "timestamp": "2025-11-24T15:05:45.883737",
+    "response_data": null
+  },
+  {
+    "test": "IP Intelligence - 192.168.1.100",
+    "success": true,
+    "details": "IP: 192.168.1.100, Type: private, Risk: 2.38",
+    "timestamp": "2025-11-24T15:05:46.495904",
+    "response_data": null
+  },
+  {
+    "test": "IP Intelligence - 8.8.8.8",
+    "success": true,
+    "details": "IP: 8.8.8.8, Type: public, Risk: 8.0",
+    "timestamp": "2025-11-24T15:05:46.942937",
+    "response_data": null
+  },
+  {
+    "test": "IP Intelligence - 203.0.113.50",
+    "success": true,
+    "details": "IP: 203.0.113.50, Type: public, Risk: 5.47",
+    "timestamp": "2025-11-24T15:05:47.413607",
+    "response_data": null
+  },
+  {
+    "test": "URL Intelligence - https://google.com",
+    "success": true,
+    "details": "URL: https://google.com, Risk: 1.92, Reputation: clean",
+    "timestamp": "2025-11-24T15:05:47.751164",
+    "response_data": null
+  },
+  {
+    "test": "URL Intelligence - https://phishing-example.com/login",
+    "success": true,
+    "details": "URL: https://phishing-example.com/login, Risk: 7.79, Reputation: malicious",
+    "timestamp": "2025-11-24T15:05:49.258148",
+    "response_data": null
+  },
+  {
+    "test": "URL Intelligence - http://suspicious-site.com",
+    "success": true,
+    "details": "URL: http://suspicious-site.com, Risk: 7.84, Reputation: malicious",
+    "timestamp": "2025-11-24T15:05:49.664867",
+    "response_data": null
+  },
+  {
+    "test": "Graph Mock Data",
+    "success": true,
+    "details": "Nodes: 6, Relationships: 6",
+    "timestamp": "2025-11-24T15:05:49.678924",
+    "response_data": null
+  },
+  {
+    "test": "Report Generation",
+    "success": true,
+    "details": "Report ID: a9ab4f71-cf74-4729-9cc7-5c662710ca08, Status: generated",
+    "timestamp": "2025-11-24T15:05:49.705902",
+    "response_data": null
+  }
+]
