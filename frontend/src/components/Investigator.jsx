@@ -1,7 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Plus, Server, Link, MessageSquare, GitBranch, FileText, Send, Mic, Paperclip, Home, Menu, X, ChevronRight } from 'lucide-react';
-import { mockChatMessages, investigationOptions } from '../mock';
+import { investigationOptions } from '../mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const iconMap = {
   plus: Plus,
@@ -14,9 +18,12 @@ const iconMap = {
 
 const Investigator = () => {
   const navigate = useNavigate();
-  const [messages, setMessages] = useState(mockChatMessages);
+  const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sessionId, setSessionId] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [investigationType, setInvestigationType] = useState('general');
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -27,27 +34,70 @@ const Investigator = () => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = () => {
-    if (inputValue.trim()) {
-      const newMessage = {
-        id: messages.length + 1,
+  useEffect(() => {
+    // Initialize session on mount
+    initializeSession();
+  }, []);
+
+  const initializeSession = async () => {
+    try {
+      const response = await axios.post(`${API}/chat/new-session`);
+      setSessionId(response.data.session_id);
+      
+      // Add welcome message
+      const welcomeMessage = {
+        id: '1',
+        role: 'assistant',
+        content: "Welcome to RakshakAI. I'm your AI-powered cyber investigator. How can I assist you today?",
+        timestamp: new Date().toISOString()
+      };
+      setMessages([welcomeMessage]);
+    } catch (error) {
+      console.error('Error initializing session:', error);
+    }
+  };
+
+  const handleSendMessage = async () => {
+    if (inputValue.trim() && sessionId) {
+      const userMessage = {
+        id: Date.now().toString(),
         role: 'user',
         content: inputValue,
         timestamp: new Date().toISOString()
       };
-      setMessages([...messages, newMessage]);
-      setInputValue('');
       
-      // Mock AI response
-      setTimeout(() => {
-        const aiResponse = {
-          id: messages.length + 2,
+      setMessages(prev => [...prev, userMessage]);
+      setInputValue('');
+      setLoading(true);
+      
+      try {
+        const response = await axios.post(`${API}/chat/investigate`, {
+          message: inputValue,
+          session_id: sessionId,
+          investigation_type: investigationType
+        });
+        
+        const aiMessage = {
+          id: response.data.id,
+          role: response.data.role,
+          content: response.data.content,
+          timestamp: response.data.timestamp,
+          metadata: response.data.metadata
+        };
+        
+        setMessages(prev => [...prev, aiMessage]);
+      } catch (error) {
+        console.error('Error sending message:', error);
+        const errorMessage = {
+          id: Date.now().toString(),
           role: 'assistant',
-          content: 'This is a mock response. Backend integration coming soon with Cerebras AI for real-time threat analysis.',
+          content: 'I apologize, but I encountered an error processing your request. Please try again.',
           timestamp: new Date().toISOString()
         };
-        setMessages(prev => [...prev, aiResponse]);
-      }, 1000);
+        setMessages(prev => [...prev, errorMessage]);
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
