@@ -108,6 +108,25 @@ const Investigator = () => {
     }
   };
 
+  const handleNewInvestigation = async () => {
+    setLoading(true);
+    await initializeSession();
+    setInvestigationType('general');
+    setLoading(false);
+  };
+
+  const handleInvestigationType = (type, label) => {
+    setInvestigationType(type);
+    // Add a system message indicating investigation type change
+    const typeMessage = {
+      id: Date.now().toString(),
+      role: 'assistant',
+      content: `Switched to ${label} mode. How can I assist with your ${label.toLowerCase()}?`,
+      timestamp: new Date().toISOString()
+    };
+    setMessages(prev => [...prev, typeMessage]);
+  };
+
   return (
     <div className="h-screen flex bg-black text-white overflow-hidden">
       {/* Sidebar */}
@@ -124,9 +143,8 @@ const Investigator = () => {
           </div>
           
           <button
-            onClick={() => {
-              setMessages([...mockChatMessages]);
-            }}
+            onClick={handleNewInvestigation}
+            disabled={loading}
             className="w-full btn-primary text-sm h-12"
           >
             <Plus className="w-4 h-4" />
@@ -136,15 +154,22 @@ const Investigator = () => {
 
         <div className="flex-1 overflow-y-auto p-4">
           <div className="space-y-2">
-            {investigationOptions.slice(1).map((option) => {
+            {[
+              { id: 2, label: 'IP Scan', icon: 'server', type: 'ip_scan' },
+              { id: 3, label: 'URL Scan', icon: 'link', type: 'url_scan' },
+              { id: 4, label: 'Message Analysis', icon: 'message-square', type: 'message_analysis' },
+              { id: 5, label: 'Threat Graph', icon: 'git-branch', type: 'general' },
+              { id: 6, label: 'Reports', icon: 'file-text', type: 'general' }
+            ].map((option) => {
               const IconComponent = iconMap[option.icon];
               return (
                 <button
                   key={option.id}
+                  onClick={() => handleInvestigationType(option.type, option.label)}
                   className="w-full p-3 flex items-center gap-3 transition-all duration-300 text-left"
                   style={{
-                    background: 'transparent',
-                    color: 'var(--text-muted)',
+                    background: investigationType === option.type ? 'var(--brand-hover)' : 'transparent',
+                    color: investigationType === option.type ? 'var(--brand-primary)' : 'var(--text-muted)',
                     border: 'none',
                     borderRadius: '0px'
                   }}
@@ -153,8 +178,10 @@ const Investigator = () => {
                     e.currentTarget.style.color = 'var(--brand-primary)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'transparent';
-                    e.currentTarget.style.color = 'var(--text-muted)';
+                    if (investigationType !== option.type) {
+                      e.currentTarget.style.background = 'transparent';
+                      e.currentTarget.style.color = 'var(--text-muted)';
+                    }
                   }}
                 >
                   {IconComponent && <IconComponent className="w-5 h-5" />}
